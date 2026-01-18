@@ -101,7 +101,6 @@ struct AlarmDetails: Encodable {
     var location: AlarmLocation?
     var emailAddress: String?
     var soundName: String?
-    var url: URL?
 
     init(_ alarm: EKAlarm) {
         if let absoluteDate = alarm.absoluteDate {
@@ -133,7 +132,6 @@ struct AlarmDetails: Encodable {
 
         self.emailAddress = alarm.emailAddress
         self.soundName = alarm.soundName
-        self.url = alarm.url
     }
 }
 
