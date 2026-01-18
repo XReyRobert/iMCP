@@ -178,7 +178,51 @@ final class CalendarService: Service {
                 events = events.filter { ($0.hasRecurrenceRules) == isRecurring }
             }
 
-            return events.map { Event($0) }
+            return events.map { CalendarEventSummary($0) }
+        }
+        Tool(
+            name: "events_details_fetch",
+            description: "Get detailed information for a specific event by identifier",
+            inputSchema: .object(
+                properties: [
+                    "identifier": .string(
+                        description: "Event identifier returned by events_fetch"
+                    )
+                ],
+                required: ["identifier"],
+                additionalProperties: false
+            ),
+            annotations: .init(
+                title: "Fetch Event Details",
+                readOnlyHint: true,
+                openWorldHint: false
+            )
+        ) { arguments in
+            guard EKEventStore.authorizationStatus(for: .event) == .fullAccess else {
+                log.error("Calendar access not authorized")
+                throw NSError(
+                    domain: "CalendarError", code: 1,
+                    userInfo: [NSLocalizedDescriptionKey: "Calendar access not authorized"]
+                )
+            }
+
+            guard case let .string(identifier) = arguments["identifier"],
+                !identifier.isEmpty
+            else {
+                throw NSError(
+                    domain: "CalendarError", code: 2,
+                    userInfo: [NSLocalizedDescriptionKey: "Event identifier is required"]
+                )
+            }
+
+            guard let event = self.eventStore.event(withIdentifier: identifier) else {
+                throw NSError(
+                    domain: "CalendarError", code: 3,
+                    userInfo: [NSLocalizedDescriptionKey: "Event not found for identifier"]
+                )
+            }
+
+            return CalendarEventDetails(event)
         }
         Tool(
             name: "events_create",

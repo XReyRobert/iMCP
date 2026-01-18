@@ -36,6 +36,16 @@ extension EKEventStatus {
         default: self = .none
         }
     }
+
+    var stringValue: String {
+        switch self {
+        case .none: return "none"
+        case .tentative: return "tentative"
+        case .confirmed: return "confirmed"
+        case .canceled: return "canceled"
+        @unknown default: return "unknown"
+        }
+    }
 }
 
 extension EKRecurrenceFrequency {
@@ -46,6 +56,84 @@ extension EKRecurrenceFrequency {
         case "monthly": self = .monthly
         case "yearly": self = .yearly
         default: self = .daily
+        }
+    }
+
+    var stringValue: String {
+        switch self {
+        case .daily: return "daily"
+        case .weekly: return "weekly"
+        case .monthly: return "monthly"
+        case .yearly: return "yearly"
+        @unknown default: return "unknown"
+        }
+    }
+}
+
+extension EKParticipantRole {
+    var stringValue: String {
+        switch self {
+        case .unknown: return "unknown"
+        case .required: return "required"
+        case .optional: return "optional"
+        case .chair: return "chair"
+        case .nonParticipant: return "nonParticipant"
+        @unknown default: return "unknown"
+        }
+    }
+}
+
+extension EKParticipantStatus {
+    var stringValue: String {
+        switch self {
+        case .unknown: return "unknown"
+        case .pending: return "pending"
+        case .accepted: return "accepted"
+        case .declined: return "declined"
+        case .tentative: return "tentative"
+        case .delegated: return "delegated"
+        case .completed: return "completed"
+        case .inProcess: return "inProcess"
+        @unknown default: return "unknown"
+        }
+    }
+}
+
+extension EKParticipantType {
+    var stringValue: String {
+        switch self {
+        case .unknown: return "unknown"
+        case .person: return "person"
+        case .room: return "room"
+        case .resource: return "resource"
+        case .group: return "group"
+        @unknown default: return "unknown"
+        }
+    }
+}
+
+extension EKAlarmProximity {
+    var stringValue: String {
+        switch self {
+        case .enter: return "enter"
+        case .leave: return "leave"
+        case .none: return "none"
+        @unknown default: return "unknown"
+        }
+    }
+}
+
+extension EKWeekday {
+    var stringValue: String {
+        switch self {
+        case .sunday: return "sunday"
+        case .monday: return "monday"
+        case .tuesday: return "tuesday"
+        case .wednesday: return "wednesday"
+        case .thursday: return "thursday"
+        case .friday: return "friday"
+        case .saturday: return "saturday"
+        @unknown default: return "unknown"
         }
     }
 }
